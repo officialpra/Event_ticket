@@ -1,24 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import logo from "./logo.svg";
+import "./App.css";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import EventList from "./pages/EventList";
+import EventDetailsPage from "./pages/EventDetailsPage";
+import SeatSelectionpage from "./pages/SeatSelectionpage";
+import ConfirmBookingPage from "./pages/ConfirmBookingPage";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<EventList />} />
+        <Route path="/eventDetails/:id" element={<EventDetailsPage />} />
+        <Route path="/seatSelection/:id" element={<SeatSelectionpage />} />
+        <Route path="/ConfimBooking" element={<ConfirmBookingPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
