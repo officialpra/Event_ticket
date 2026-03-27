@@ -1,11 +1,13 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { events } from "../data/eventsData";
 import EvetListCard from "../components/EventListCard";
+import { EventContext } from "../context/eventContext";
 
 function EventList() {
   const [hotelEvent, setHotelEvents] = useState([]);
+  const { eventData, setEventData } = useContext(EventContext);
   useEffect(() => {
-    setHotelEvents(events.filter((event) => event.category == "Hotel"));
+    setHotelEvents(eventData.filter((event) => event.category === "Hotel"));
   }, []);
 
   return (

@@ -1,14 +1,15 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { events } from "../data/eventsData";
+import { EventContext } from "../context/eventContext";
+// import { events } from "../data/eventsData";
 
 function EventDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-
+  const { eventData, setEventData } = useContext(EventContext);
   const [eventdetails, setEventDetails] = useState({});
   const findEventDetails = (eventId) => {
-    const details = events.find((event) => event.id === eventId);
+    const details = eventData.find((event) => event.id === eventId);
     return details;
   };
 

@@ -1,18 +1,23 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { events } from "../data/eventsData";
+// import { events } from "../data/eventsData";
 import { type } from "@testing-library/user-event/dist/type";
+import { EventContext } from "../context/eventContext";
 
 const SeatSelectionpage = () => {
   const { id } = useParams();
-  const [eventData, seteventData] = useState({});
+  const [eventDatas, seteventDatas] = useState({});
+  const [selectedSeats, setSelectedSeats] = useState([]);
+  const { eventData, setEventData } = useContext(EventContext);
+
   const navigate = useNavigate();
-  const primiumSeats = eventData.seats?.filter(
+  const primiumSeats = eventDatas.seats?.filter(
     (seat) => seat.type == "premium",
   );
 
-  const [selectedSeats, setSelectedSeats] = useState([]);
-  const generalSeat = eventData.seats?.filter((seat) => seat.type == "general");
+  const generalSeat = eventDatas.seats?.filter(
+    (seat) => seat.type == "general",
+  );
   const handleSeatSelected = (seat) => {
     // setSeatSelected({
     //   id: idSeat,
@@ -27,8 +32,28 @@ const SeatSelectionpage = () => {
         return [...prev, { seatId: seat.seatId, type: seat.type }];
       }
     });
+    // setEventData(
+    //   eventData
+    //     .find((event) => event.id === id)
+    //     .seats.update((seat) => seat.seatId === selectedSeats.seatId)
+    //     .isBooked === true,
+    // );
   };
   const handleBookingConfirm = () => {
+    const updatedEvents = eventData.map((event) => {
+      if (event.id != id) return event;
+      return {
+        ...event,
+        seats: event.seats.map((seat) => {
+          const isSelected = selectedSeats.some(
+            (s) => s.seatId === seat.seatId,
+          );
+
+          return isSelected ? { ...seat, isBooked: true } : seat;
+        }),
+      };
+    });
+    setEventData(updatedEvents);
     navigate("/ConfimBooking", {
       state: {
         selectedSeats,
@@ -38,7 +63,7 @@ const SeatSelectionpage = () => {
   };
 
   useEffect(() => {
-    seteventData(events.find((event) => event.id == id));
+    seteventDatas(eventData.find((event) => event.id == id));
   }, [id]);
 
   return (
