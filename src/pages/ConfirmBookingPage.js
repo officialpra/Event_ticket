@@ -1,10 +1,12 @@
 import React, { useContext } from "react";
+import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
-import { events } from "../data/eventsData";
-import { EventContext } from "../context/eventContext";
+// import { events } from "../data/eventsData";
+// import { EventContext } from "../context/eventContext";
 
 const ConfirmBookingPage = () => {
-  const { eventData, setEventData } = useContext(EventContext);
+  // const { eventData, setEventData } = useContext(EventContext);
+  const eventData = useSelector((state) => state.EventDataStore.eventData);
   const { state } = useLocation();
   // const selectedtedSeats = state?.selectedSeats || [];
   const eventId = state.eventId;

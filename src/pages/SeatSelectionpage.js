@@ -2,13 +2,17 @@ import React, { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 // import { events } from "../data/eventsData";
 import { type } from "@testing-library/user-event/dist/type";
-import { EventContext } from "../context/eventContext";
+import { useDispatch, useSelector } from "react-redux";
+// import { EventContext } from "../context/eventContext";
+import { updateSeatSelectedIsbooked } from "../Slice/eventSlice";
 
 const SeatSelectionpage = () => {
   const { id } = useParams();
   const [eventDatas, seteventDatas] = useState({});
   const [selectedSeats, setSelectedSeats] = useState([]);
-  const { eventData, setEventData } = useContext(EventContext);
+  // const { eventData, setEventData } = useContext(EventContext);
+  const eventData = useSelector((state) => state.EventDataStore.eventData);
+  const dispatch = useDispatch();
 
   const navigate = useNavigate();
   const primiumSeats = eventDatas.seats?.filter(
@@ -19,11 +23,6 @@ const SeatSelectionpage = () => {
     (seat) => seat.type == "general",
   );
   const handleSeatSelected = (seat) => {
-    // setSeatSelected({
-    //   id: idSeat,
-    //   isSlected: true,
-    // });
-    // seatSelected(...Prev, seatSelected);
     setSelectedSeats((prev) => {
       const alredySelected = prev.find((s) => s.seatId === seat.seatId);
       if (alredySelected) {
@@ -32,28 +31,29 @@ const SeatSelectionpage = () => {
         return [...prev, { seatId: seat.seatId, type: seat.type }];
       }
     });
-    // setEventData(
-    //   eventData
-    //     .find((event) => event.id === id)
-    //     .seats.update((seat) => seat.seatId === selectedSeats.seatId)
-    //     .isBooked === true,
-    // );
   };
   const handleBookingConfirm = () => {
-    const updatedEvents = eventData.map((event) => {
-      if (event.id != id) return event;
-      return {
-        ...event,
-        seats: event.seats.map((seat) => {
-          const isSelected = selectedSeats.some(
-            (s) => s.seatId === seat.seatId,
-          );
+    // const updatedEvents = eventData.map((event) => {
+    //   if (event.id != id) return event;
+    //   return {
+    //     ...event,
+    //     seats: event.seats.map((seat) => {
+    //       const isSelected = selectedSeats.some(
+    //         (s) => s.seatId === seat.seatId,
+    //       );
 
-          return isSelected ? { ...seat, isBooked: true } : seat;
-        }),
-      };
-    });
-    setEventData(updatedEvents);
+    //       return isSelected ? { ...seat, isBooked: true } : seat;
+    //     }),
+    //   };
+    // });
+    // setEventData(updatedEvents);
+    dispatch(
+      updateSeatSelectedIsbooked({
+        eventId: id,
+        selectedSeats: selectedSeats,
+      }),
+    );
+
     navigate("/ConfimBooking", {
       state: {
         selectedSeats,

@@ -1,12 +1,14 @@
 import { useContext, useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { EventContext } from "../context/eventContext";
+// import { EventContext } from "../context/eventContext";
 // import { events } from "../data/eventsData";
 
 function EventDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { eventData, setEventData } = useContext(EventContext);
+  //   const { eventData, setEventData } = useContext(EventContext);
+  const eventData = useSelector((state) => state.EventDataStore.eventData);
   const [eventdetails, setEventDetails] = useState({});
   const findEventDetails = (eventId) => {
     const details = eventData.find((event) => event.id === eventId);
