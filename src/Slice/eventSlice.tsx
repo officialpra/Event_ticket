@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { events } from "../data/eventsData";
+import { seat } from "../types";
 
 const initialState = {
   eventData: events,
@@ -18,7 +19,7 @@ const eventSeatSelection = createSlice({
           ...event,
           seats: event.seats.map((seat) => {
             const isSelected = selectedSeats.some(
-              (s) => s.seatId === seat.seatId,
+              (s:seat) => s.seatId === seat.seatId,
             );
 
             if (isSelected) {

@@ -1,22 +1,20 @@
-import { useContext, useEffect, useState } from "react";
-// import { events } from "../data/eventsData";
+import { useEffect, useState } from "react";
 import EvetListCard from "../components/EventListCard";
-// import { EventContext } from "../context/eventContext";
 import { useSelector } from "react-redux";
+import { Event } from "../types";
+import { RootState } from "../store/reduxStore";
 
 function EventList() {
-  const [hotelEvent, setHotelEvents] = useState([]);
-  // const { eventData, setEventData } = useContext(EventContext);
+  const [hotelEvent, setHotelEvents] = useState<Event[]>([]);
 
-  // redux data
   const dataFromReduxStore = useSelector(
-    (state) => state.EventDataStore.eventData,
+    (state:RootState) => state.EventDataStore.eventData,
   );
   useEffect(() => {
     setHotelEvents(
-      dataFromReduxStore.filter((event) => event.category === "Hotel"),
+      dataFromReduxStore.filter((event:Event) => event.category === "Hotel"),
     );
-  }, []);
+  }, [dataFromReduxStore]);
 
   return (
     <div>

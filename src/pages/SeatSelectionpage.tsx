@@ -1,29 +1,30 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, {  useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 // import { events } from "../data/eventsData";
-import { type } from "@testing-library/user-event/dist/type";
 import { useDispatch, useSelector } from "react-redux";
 // import { EventContext } from "../context/eventContext";
 import { updateSeatSelectedIsbooked } from "../Slice/eventSlice";
+import { Event, seat } from "../types";
+import { RootState } from "../store/reduxStore";
 
 const SeatSelectionpage = () => {
   const { id } = useParams();
-  const [eventDatas, seteventDatas] = useState({});
-  const [selectedSeats, setSelectedSeats] = useState([]);
+  const [eventDatas, seteventDatas] = useState<Event>({} as Event);
+  const [selectedSeats, setSelectedSeats] = useState<seat[]>([]);
   // const { eventData, setEventData } = useContext(EventContext);
-  const eventData = useSelector((state) => state.EventDataStore.eventData);
+  const eventData = useSelector((state:RootState) => state.EventDataStore.eventData);
   const dispatch = useDispatch();
 
   const navigate = useNavigate();
   const primiumSeats = eventDatas.seats?.filter(
-    (seat) => seat.type == "premium",
+    (seat) => seat.type === "premium",
   );
 
   const generalSeat = eventDatas.seats?.filter(
-    (seat) => seat.type == "general",
+    (seat) => seat.type === "general",
   );
-  const handleSeatSelected = (seat) => {
-    setSelectedSeats((prev) => {
+  const handleSeatSelected = (seat:seat) => {
+    setSelectedSeats((prev) => { 
       const alredySelected = prev.find((s) => s.seatId === seat.seatId);
       if (alredySelected) {
         return prev.filter((s) => s.seatId !== seat.seatId);
@@ -63,8 +64,8 @@ const SeatSelectionpage = () => {
   };
 
   useEffect(() => {
-    seteventDatas(eventData.find((event) => event.id == id));
-  }, [id]);
+    seteventDatas(eventData.find((event:Event) => event.id === id) || {} as Event );
+  }, [id,eventData]);
 
   return (
     <>
@@ -105,7 +106,7 @@ const SeatSelectionpage = () => {
         </button>
       </div>
 
-      {!selectedSeats.length > 0 ? (
+      {!selectedSeats.length ? (
         <div> Please select the seat</div>
       ) : (
         <div>

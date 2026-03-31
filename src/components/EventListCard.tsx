@@ -1,9 +1,9 @@
-import { useEffect } from "react";
-import { Route, useNavigate } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
+import { Event } from "../types";
 
-function EvetListCard({ event }) {
+function EvetListCard({ event }:{event:Event}) {
   const navigate = useNavigate();
-  const handleviewDetails = (eventId) => {
+  const handleviewDetails = (eventId:string) => {
     navigate(`/eventDetails/${eventId}`);
   };
 
@@ -20,7 +20,7 @@ function EvetListCard({ event }) {
       >
         View Detilas
       </button>
-    </div>
+    </div> 
   );
 }
 export default EvetListCard;
